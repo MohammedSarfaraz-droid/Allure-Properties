@@ -145,6 +145,16 @@ export default function AboutStory() {
             display: none !important;
           }
         }
+        @media (max-width: 768px) {
+          .about-card {
+            padding: 32px 24px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .about-card {
+            padding: 24px 16px !important;
+          }
+        }
       `}</style>
     </section>
   );

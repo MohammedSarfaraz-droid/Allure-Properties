@@ -156,6 +156,12 @@ export default function WhyChooseUs() {
         @media (max-width: 768px) {
           .why-grid {
             grid-template-columns: 1fr !important;
+            margin-top: 40px !important;
+          }
+          .why-grid > div {
+            height: auto !important;
+            min-height: 320px !important;
+            padding: 28px 24px !important;
           }
         }
       `}</style>

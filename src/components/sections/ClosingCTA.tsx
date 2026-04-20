@@ -33,15 +33,31 @@ export default function ClosingCTA() {
           <Link
             to="/contact"
             className="btn-forest"
+            id="closing-cta-button"
             style={{ padding: '16px 48px', display: 'inline-block', textDecoration: 'none', marginTop: 48 }}
           >
             Request a Consultation
           </Link>
-          <p style={{ fontFamily: 'Outfit', fontSize: '13px', color: '#9C9C9A', marginTop: 24, letterSpacing: '0.06em' }}>
+          <p className="closing-cta-contact" style={{ fontFamily: 'Outfit', fontSize: '13px', color: '#9C9C9A', marginTop: 24, letterSpacing: '0.06em' }}>
             973.823.0593 · manager@allurepropertiesgroup.com
           </p>
         </ScrollReveal>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          #closing-cta-button {
+            padding: 14px 28px !important;
+            margin-top: 36px !important;
+          }
+          .closing-cta-contact {
+            max-width: 320px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            line-height: 1.6 !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

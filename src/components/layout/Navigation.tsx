@@ -46,10 +46,10 @@ export default function Navigation() {
           borderBottom: scrolled ? '1px solid #DDD8CF' : '1px solid transparent',
         }}
       >
-        <div className="container-max" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
+        <div className="container-max nav-shell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
           <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
             <LogoMark size={24} fillColor="#2C4A3E" />
-            <span style={{
+            <span className="brand-text" style={{
               fontFamily: 'Libre Baskerville, Georgia, serif',
               fontStyle: 'italic',
               fontSize: '17px',
@@ -115,8 +115,16 @@ export default function Navigation() {
 
       <style>{`
         @media (max-width: 768px) {
+          .nav-shell {
+            height: 64px !important;
+          }
           .hidden-mobile { display: none !important; }
           .show-mobile { display: flex !important; }
+        }
+        @media (max-width: 480px) {
+          .brand-text {
+            display: none !important;
+          }
         }
         @media (min-width: 769px) {
           .show-mobile { display: none !important; }
@@ -137,11 +145,12 @@ export default function Navigation() {
               zIndex: 2000,
               display: 'flex',
               flexDirection: 'column',
-              padding: '24px',
+              padding: '20px',
               borderLeft: '3px solid #2C4A3E',
+              overflowY: 'auto',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 80 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 56 }}>
               <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
                 <LogoMark size={24} fillColor="#2C4A3E" />
                 <span style={{
@@ -175,7 +184,7 @@ export default function Navigation() {
                     style={{
                       fontFamily: 'Libre Baskerville, Georgia, serif',
                       fontStyle: 'italic',
-                      fontSize: 'clamp(36px, 8vw, 52px)',
+                      fontSize: 'clamp(32px, 9vw, 52px)',
                       color: '#1A1A18',
                       textDecoration: 'none',
                       display: 'block',

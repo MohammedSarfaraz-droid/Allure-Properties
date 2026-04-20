@@ -96,7 +96,7 @@ export default function ContactPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '58% 42%', gap: 64 }} className="contact-grid">
               <ScrollReveal>
-                <div style={{ backgroundColor: '#FFFFFF', padding: 48, border: '1px solid #DDD8CF' }}>
+                <div style={{ backgroundColor: '#FFFFFF', padding: 48, border: '1px solid #DDD8CF' }} className="contact-form-card">
                   {isSubmitSuccessful ? (
                     <div style={{ textAlign: 'center', padding: '40px 0' }}>
                       <p style={{ fontFamily: 'Libre Baskerville, Georgia, serif', fontStyle: 'italic', fontSize: '28px', color: '#2C4A3E', marginBottom: 16 }}>
@@ -153,7 +153,7 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div style={{ backgroundColor: '#F5F3EE', padding: '24px', marginBottom: 40, display: 'flex', alignItems: 'center', gap: 16 }}>
+                  <div style={{ backgroundColor: '#F5F3EE', padding: '24px', marginBottom: 40, display: 'flex', alignItems: 'center', gap: 16 }} className="contact-emergency-card">
                     <span style={{
                       width: 8,
                       height: 8,
@@ -192,6 +192,23 @@ export default function ContactPage() {
         @media (max-width: 1024px) {
           .contact-grid {
             grid-template-columns: 1fr !important;
+            gap: 40px !important;
+          }
+          .contact-form-card {
+            padding: 36px !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .contact-form-card {
+            padding: 24px !important;
+          }
+          .contact-emergency-card {
+            align-items: flex-start !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .contact-form-card {
+            padding: 20px 16px !important;
           }
         }
       `}</style>

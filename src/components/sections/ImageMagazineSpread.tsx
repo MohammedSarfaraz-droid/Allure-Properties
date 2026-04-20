@@ -44,7 +44,7 @@ export default function ImageMagazineSpread() {
             animate={isVisible ? { clipPath: 'inset(0 0 0% 0)' } : { clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.8, delay: i * 0.16, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            <div style={{ height: 420, overflow: 'hidden' }}>
+            <div className="magazine-image" style={{ height: 420, overflow: 'hidden' }}>
               <img
                 src={panel.img}
                 alt={panel.alt}
@@ -75,7 +75,7 @@ export default function ImageMagazineSpread() {
           .magazine-grid {
             grid-template-columns: 1fr !important;
           }
-          .magazine-grid > div div[style*="height: 420px"] {
+          .magazine-image {
             height: 280px !important;
           }
         }

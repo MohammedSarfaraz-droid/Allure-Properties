@@ -43,7 +43,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }} className="footer-links-grid">
             <div>
               <p style={{ fontFamily: 'Outfit', fontSize: '10px', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9B99A', marginBottom: 20 }}>
                 Navigate
@@ -165,11 +165,18 @@ export default function Footer() {
         @media (max-width: 1024px) {
           .footer-grid {
             grid-template-columns: 1fr 1fr !important;
+            gap: 32px !important;
           }
         }
         @media (max-width: 768px) {
           .footer-grid {
             grid-template-columns: 1fr !important;
+          }
+        }
+        @media (max-width: 560px) {
+          .footer-links-grid {
+            grid-template-columns: 1fr !important;
+            gap: 24px !important;
           }
         }
       `}</style>

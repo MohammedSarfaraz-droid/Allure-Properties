@@ -84,11 +84,16 @@ export default function Testimonials() {
         @media (max-width: 1024px) {
           .testimonials-grid {
             grid-template-columns: 1fr 1fr !important;
+            gap: 28px !important;
           }
         }
         @media (max-width: 768px) {
           .testimonials-grid {
             grid-template-columns: 1fr !important;
+            gap: 24px !important;
+          }
+          .testimonials-grid blockquote p {
+            font-size: 18px !important;
           }
         }
       `}</style>

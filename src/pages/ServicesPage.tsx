@@ -120,8 +120,8 @@ export default function ServicesPage() {
 
   return (
     <main>
-      <div style={{ paddingTop: 72 }}>
-        <section style={{ backgroundColor: '#2C4A3E', padding: '120px 0', textAlign: 'center' }}>
+      <div style={{ paddingTop: 72 }} className="services-page-root">
+        <section style={{ backgroundColor: '#2C4A3E', padding: '120px 0', textAlign: 'center' }} className="services-hero-band">
           <div className="container-max">
             <ScrollReveal>
               <h1 style={{
@@ -151,7 +151,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section style={{ backgroundColor: '#F5F3EE', padding: '120px 0', textAlign: 'center' }}>
+        <section style={{ backgroundColor: '#F5F3EE', padding: '120px 0', textAlign: 'center' }} className="services-divider-band">
           <div className="container-max">
             <ScrollReveal>
               <h2 style={{
@@ -181,6 +181,24 @@ export default function ServicesPage() {
           </div>
         </section>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .services-page-root {
+            padding-top: 64px !important;
+          }
+          .services-hero-band,
+          .services-divider-band {
+            padding: 88px 0 !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .services-hero-band,
+          .services-divider-band {
+            padding: 72px 0 !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }

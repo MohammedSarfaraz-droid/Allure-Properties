@@ -4,8 +4,18 @@ import { motion } from 'framer-motion';
 export default function CustomCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setEnabled(media.matches);
+    update();
+    media.addEventListener('change', update);
+
+    if (!media.matches) {
+      return () => media.removeEventListener('change', update);
+    }
+
     const handleMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
     };
@@ -28,11 +38,14 @@ export default function CustomCursor() {
     window.addEventListener('mouseout', handleHoverOut);
 
     return () => {
+      media.removeEventListener('change', update);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('mouseover', handleHoverIn);
       window.removeEventListener('mouseout', handleHoverOut);
     };
   }, []);
+
+  if (!enabled) return null;
 
   return (
     <>

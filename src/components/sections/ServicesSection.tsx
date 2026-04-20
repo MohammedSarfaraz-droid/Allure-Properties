@@ -34,6 +34,7 @@ export default function ServicesSection() {
           className="services-grid"
         >
           <ScrollReveal
+            className="services-feature-panel"
             style={{ gridColumn: 1, gridRow: '1 / 3', position: 'relative', overflow: 'hidden', height: 640 } as React.CSSProperties}
           >
             <div
@@ -68,7 +69,7 @@ export default function ServicesSection() {
                 animate={{ scaleX: hoveredPanel === 'property' ? 1 : 0 }}
                 transition={{ duration: 0.6 }}
               />
-              <div style={{ position: 'absolute', bottom: 0, left: 0, padding: 40 }}>
+              <div className="services-feature-copy" style={{ position: 'absolute', bottom: 0, left: 0, padding: 40 }}>
                 <p style={{ fontFamily: 'Outfit', fontSize: '10px', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9B99A', marginBottom: 12 }}>
                   Property Management
                 </p>
@@ -95,6 +96,7 @@ export default function ServicesSection() {
 
           <ScrollReveal delay={0.1} style={{ gridColumn: 2, gridRow: 1 } as React.CSSProperties}>
             <motion.div
+              className="services-side-card"
               style={{
                 backgroundColor: '#2C4A3E',
                 height: 300,
@@ -143,6 +145,7 @@ export default function ServicesSection() {
 
           <ScrollReveal delay={0.15} style={{ gridColumn: 2, gridRow: 2 } as React.CSSProperties}>
             <motion.div
+              className="services-side-card"
               style={{
                 backgroundColor: '#F5F3EE',
                 height: 340,
@@ -179,13 +182,34 @@ export default function ServicesSection() {
             grid-template-columns: 1fr !important;
             grid-template-rows: unset !important;
           }
-          .services-grid > div:first-child {
+          .services-feature-panel {
             height: 480px !important;
           }
           .services-grid > div:nth-child(2),
           .services-grid > div:nth-child(3) {
             grid-column: 1 !important;
             grid-row: unset !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .services-feature-panel {
+            height: 380px !important;
+          }
+          .services-feature-copy {
+            padding: 24px !important;
+          }
+          .services-side-card {
+            height: auto !important;
+            min-height: 260px !important;
+            padding: 28px 24px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .services-feature-panel {
+            height: 340px !important;
+          }
+          .services-feature-copy {
+            padding: 20px 16px !important;
           }
         }
       `}</style>

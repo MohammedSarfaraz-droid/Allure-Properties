@@ -36,14 +36,15 @@ export default function Hero() {
         }}
       >
         <img
-          src="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?auto=format&fit=crop&w=800&q=80"
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
           alt="Stone estate building facade"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          srcSet="https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1585320806297-9794b3e4aaae?auto=format&fit=crop&w=1600&q=80 1600w"
+          srcSet="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80 1600w"
         />
       </motion.div>
 
       <div
+        className="hero-content"
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -72,6 +73,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.5 + i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
               <h1
+                className="hero-title"
                 style={{
                   fontFamily: 'Libre Baskerville, Georgia, serif',
                   fontStyle: 'italic',
@@ -178,18 +180,33 @@ export default function Hero() {
           section[aria-label="Hero"] {
             grid-template-columns: 1fr 1fr !important;
             height: auto !important;
-            min-height: 100svh !important;
+            min-height: 760px !important;
           }
           section[aria-label="Hero"] > div:first-child {
             display: none !important;
+          }
+          .hero-content {
+            padding: 0 32px 56px 32px !important;
           }
         }
         @media (max-width: 768px) {
           section[aria-label="Hero"] {
             grid-template-columns: 1fr !important;
+            min-height: auto !important;
           }
           section[aria-label="Hero"] > div:last-child {
             display: none !important;
+          }
+          .hero-content {
+            padding: 96px 24px 40px 24px !important;
+          }
+          .hero-title {
+            margin-left: 0 !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .hero-content {
+            padding: 88px 16px 32px 16px !important;
           }
         }
       `}</style>

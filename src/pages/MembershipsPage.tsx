@@ -51,8 +51,8 @@ export default function MembershipsPage() {
 
   return (
     <main>
-      <div style={{ paddingTop: 72 }}>
-        <section style={{ backgroundColor: '#2C4A3E', padding: '80px 0' }}>
+      <div style={{ paddingTop: 72 }} className="memberships-page-root">
+        <section style={{ backgroundColor: '#2C4A3E', padding: '80px 0' }} className="memberships-hero-band">
           <div className="container-max">
             <ScrollReveal>
               <p style={{ fontFamily: 'Outfit', fontSize: '10px', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9B99A', marginBottom: 20 }}>
@@ -104,7 +104,7 @@ export default function MembershipsPage() {
                     margin: '40px 0',
                     textAlign: 'left',
                     maxWidth: 480,
-                  }}>
+                  }} className="memberships-quote-block">
                     <p style={{ fontFamily: 'Libre Baskerville, Georgia, serif', fontStyle: 'italic', fontSize: '24px', color: '#5C5C5A', lineHeight: 1.5, margin: 0 }}>
                       "{assoc.pullQuote}"
                     </p>
@@ -115,6 +115,21 @@ export default function MembershipsPage() {
           </section>
         ))}
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .memberships-page-root {
+            padding-top: 64px !important;
+          }
+          .memberships-hero-band {
+            padding: 64px 0 !important;
+          }
+          .memberships-quote-block {
+            padding-left: 16px !important;
+            margin: 28px 0 !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }

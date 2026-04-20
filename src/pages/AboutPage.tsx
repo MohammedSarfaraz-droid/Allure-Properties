@@ -45,6 +45,7 @@ function MilestoneItem({ year, event, delay }: { year: string; event: string; de
       initial={{ opacity: 0, y: 20 }}
       animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="milestone-row"
       style={{ display: 'grid', gridTemplateColumns: '1fr 40px 1fr', gap: '0 24px', alignItems: 'center', marginBottom: 48 }}
     >
       <div style={{ textAlign: 'right' }}>
@@ -73,7 +74,7 @@ export default function AboutPage() {
 
   return (
     <main>
-      <section style={{ position: 'relative', height: '55vh', minHeight: 480, overflow: 'hidden' }}>
+      <section className="about-hero" style={{ position: 'relative', height: '55vh', minHeight: 480, overflow: 'hidden', paddingTop: 108 }}>
         <img
           src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80"
           alt="New Jersey estate property aerial view"
@@ -81,7 +82,7 @@ export default function AboutPage() {
           srcSet="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80 1600w"
         />
         <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(245,243,238,0.82)' }} />
-        <div className="container-max" style={{ position: 'relative', zIndex: 1, height: '100%', display: 'flex', alignItems: 'flex-end', paddingBottom: '20%' }}>
+        <div className="container-max about-hero-inner" style={{ position: 'relative', zIndex: 1, height: '100%', display: 'flex', alignItems: 'flex-end', paddingBottom: '14%' }}>
           <div>
             <p className="overline" style={{ marginBottom: 20 }}>Our Story</p>
             <motion.h1
@@ -193,10 +194,55 @@ export default function AboutPage() {
       ))}
 
       <style>{`
+        @media (max-width: 1024px) {
+          .about-hero {
+            min-height: 420px !important;
+            padding-top: 80px !important;
+          }
+          .about-hero-inner {
+            padding-bottom: 64px !important;
+          }
+        }
         @media (max-width: 768px) {
+          .about-hero {
+            height: 42vh !important;
+            min-height: 320px !important;
+            padding-top: 56px !important;
+          }
+          .about-hero-inner {
+            align-items: flex-start !important;
+            justify-content: flex-start !important;
+            padding-top: 24px !important;
+            padding-bottom: 24px !important;
+          }
+          .about-hero-inner > div {
+            max-width: 560px !important;
+          }
+          .milestone-row {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+            margin-bottom: 36px !important;
+          }
+          .milestone-row > div:first-child {
+            text-align: left !important;
+          }
+          .milestone-row > div:nth-child(2) {
+            display: none !important;
+          }
           .values-grid {
             grid-template-columns: 1fr !important;
             gap: 32px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .about-hero {
+            height: 38vh !important;
+            min-height: 280px !important;
+            padding-top: 52px !important;
+          }
+          .about-hero-inner {
+            padding-top: 12px !important;
+            padding-bottom: 16px !important;
           }
         }
       `}</style>

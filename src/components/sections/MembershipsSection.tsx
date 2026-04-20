@@ -32,7 +32,7 @@ export default function MembershipsSection() {
   const [ref, isVisible] = useIntersectionObserver<HTMLElement>({ threshold: 0.1 });
 
   return (
-    <section style={{ backgroundColor: '#2C4A3E', padding: '120px 0' }}>
+    <section style={{ backgroundColor: '#2C4A3E', padding: '120px 0' }} className="memberships-home-section">
       <div className="container-max">
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <p style={{ fontFamily: 'Outfit', fontSize: '10px', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9B99A', marginBottom: 16 }}>
@@ -109,13 +109,22 @@ export default function MembershipsSection() {
 
       <style>{`
         @media (max-width: 1024px) {
+          .memberships-home-section {
+            padding: 96px 0 !important;
+          }
           .memberships-grid {
             grid-template-columns: repeat(2, 1fr) !important;
           }
         }
         @media (max-width: 768px) {
+          .memberships-home-section {
+            padding: 72px 0 !important;
+          }
           .memberships-grid {
             grid-template-columns: 1fr !important;
+          }
+          .memberships-grid > div {
+            padding: 28px 24px !important;
           }
         }
       `}</style>

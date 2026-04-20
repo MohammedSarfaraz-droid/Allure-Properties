@@ -15,6 +15,7 @@ export default function StatisticsBar() {
     <section
       ref={ref}
       style={{ backgroundColor: '#2C4A3E', padding: '120px 0' }}
+      className="stats-section"
     >
       <div className="container-max">
         <div
@@ -59,13 +60,30 @@ export default function StatisticsBar() {
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
+          .stats-section {
+            padding: 88px 0 !important;
+          }
           .stats-grid {
             grid-template-columns: repeat(2, 1fr) !important;
-            gap: 40px 0 !important;
+            gap: 32px 0 !important;
           }
           .stats-grid > div {
             border-right: none !important;
+            padding: 0 20px !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .stats-section {
+            padding: 72px 0 !important;
+          }
+          .stats-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 28px 0 !important;
+          }
+          .stats-grid > div {
+            border-right: none !important;
+            padding: 0 12px !important;
           }
         }
       `}</style>
