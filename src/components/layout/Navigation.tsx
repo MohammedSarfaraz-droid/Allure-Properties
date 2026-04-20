@@ -123,7 +123,11 @@ export default function Navigation() {
         }
         @media (max-width: 480px) {
           .brand-text {
-            display: none !important;
+            display: inline !important;
+            font-size: 13px !important;
+            line-height: 1.1 !important;
+            white-space: normal !important;
+            max-width: 150px !important;
           }
         }
         @media (min-width: 769px) {
